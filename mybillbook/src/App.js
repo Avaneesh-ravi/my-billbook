@@ -270,7 +270,7 @@ function SalesTab({ invoices, setModal, setInvoices }) {
                   <td style={{ padding: "10px 14px" }}><StatusBadge status={inv.status} /></td>
                   <td style={{ padding: "10px 14px" }}>
                     <button onClick={() => setModal({ type: "viewInvoice", invoice: inv })} style={{ background: "transparent", border: "0.5px solid var(--color-border-secondary)", borderRadius: 6, padding: "4px 10px", cursor: "pointer", fontSize: 12, color: "var(--color-text-primary)" }}>View</button>
-                    <button onClick={async () => { await fetch(`http://localhost:5000/api/invoices/${inv.id}`, { method: "DELETE" }); setInvoices(v => v.filter(x => x.id !== inv.id)); }} style={{ background: "transparent", border: "0.5px solid #ffcdd2", borderRadius: 6, padding: "4px 10px", cursor: "pointer", fontSize: 12, color: "#b71c1c", marginLeft: 6 }}>Delete</button>
+                    <button onClick={async () => { await fetch(`${API_URL}/invoices/${inv.id}`, { method: "DELETE" }); setInvoices(v => v.filter(x => x.id !== inv.id)); }} style={{ background: "transparent", border: "0.5px solid #ffcdd2", borderRadius: 6, padding: "4px 10px", cursor: "pointer", fontSize: 12, color: "#b71c1c", marginLeft: 6 }}>Delete</button>
                   </td>
                 </tr>
               ))}
@@ -311,7 +311,7 @@ function PurchaseTab({ purchases, setModal, setPurchases }) {
                   <td style={{ padding: "10px 14px" }}><StatusBadge status={inv.status} /></td>
                   <td style={{ padding: "10px 14px" }}>
                     <button onClick={() => setModal({ type: "viewInvoice", invoice: inv })} style={{ background: "transparent", border: "0.5px solid var(--color-border-secondary)", borderRadius: 6, padding: "4px 10px", cursor: "pointer", fontSize: 12, color: "var(--color-text-primary)" }}>View</button>
-                    <button onClick={async () => { await fetch(`http://localhost:5000/api/invoices/${inv.id}`, { method: "DELETE" }); setPurchases(v => v.filter(x => x.id !== inv.id)); }} style={{ background: "transparent", border: "0.5px solid #ffcdd2", borderRadius: 6, padding: "4px 10px", cursor: "pointer", fontSize: 12, color: "#b71c1c", marginLeft: 6 }}>Delete</button>
+                    <button onClick={async () => { await fetch(`${API_URL}/invoices/${inv.id}`, { method: "DELETE" }); setPurchases(v => v.filter(x => x.id !== inv.id)); }} style={{ background: "transparent", border: "0.5px solid #ffcdd2", borderRadius: 6, padding: "4px 10px", cursor: "pointer", fontSize: 12, color: "#b71c1c", marginLeft: 6 }}>Delete</button>
                   </td>
                 </tr>
               ))}
